@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "大小从零到 n 的有限整数值域保证最小值可达，即使符合规模的平面点集有无穷多个。",
+      "clause": "planar-extremum",
+      "conclusion": "若所有合格 A 的大小都低于严格界，则 S 中的最大合格大小也低于该界，保证值随之低于该界。",
+      "definitions": "固定 S 时先取合格子集的最大大小。对恰有 n 点的 S 取该最大值的最小值，就是 P(n,2)。",
+      "dependencies": "原刊第 110 页首句提供最大保证值。后续论文 Applications 开头直接给出逐点集取最大、再取最小的定义。",
+      "hypotheses": "S 和 A 都是实欧氏平面的有限点集。S.card = n 固定规模，A ⊆ S 固定子集范围。",
+      "nonvacuity": "横轴上可取任意有限个互异点。每个 S 的空子集都合格，故取最大值与最小值的集合均非空。",
+      "quantifiers": "每个达门槛的 n 对应一个恰有 n 点的 S，结论遍历该 S 的所有子集 A。",
+      "scope_and_credit": "Riddell 引入一般维数的保证量。Erdős 在同段提出二维上界，Lean 固定二维分支。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 包含 n = N。若文献门槛写成严格超过某值，选取比该值大的整数便得到等价的含端点形式。",
+      "clause": "eventual-positive-saving",
+      "conclusion": "一个共同的正节约量适用于越过同一个门槛的全部规模，保留原刊的渐近提问。",
+      "definitions": "指数中的统一常数 c 表示幂节约。双语题面所说的充分大由自然数门槛 N 表达。",
+      "dependencies": "原刊第 110 页用固定指数提出猜想。固定论文第 1 节应用推论明确给出统一正数与充分大规模。",
+      "hypotheses": "正性约束直接落在实数 c 上。门槛可选为至少二，涵盖原题所用的正整数规模。",
+      "nonvacuity": "任何有限 N 都有无穷多个自然数达到门槛，每个这样的规模都要求实际给出点集见证。",
+      "quantifiers": "先定一个正实数 c，再定一个自然数 N。对每个满足 N ≤ n 的 n，点集可随 n 选择。",
+      "scope_and_credit": "Erdős 提出固定正幂节约。Lee、Pohoata、Zhu 建立统一估计并写出充分大规模的应用推论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等边三点从任一顶点发出的两段等距。等间距共线三点从中点发出的两段等距。两种都被排除。",
+      "clause": "shared-vertex-distances",
+      "conclusion": "合格子集的任一组三点，在任一点作为顶点时，两条出发距离都必须不同。",
+      "definitions": "dist x y 与 dist x z 比较两条共用 x 的欧氏距离。出现相等即为这里排除的三点配置。",
+      "dependencies": "原刊以一维三项等差数列解释退化情形。后续论文 Applications 定义段逐字说明三点互异及共顶点等距。",
+      "hypotheses": "x、y、z 的三个成员关系及三个互异条件完整对应中英文假设，且判定适用于二维欧氏空间。",
+      "nonvacuity": "空集、单点和两点集自动通过。共线点取横坐标零、一、二时，以一为顶点就会触发禁例。",
+      "quantifiers": "遍历平面中所有有序三元组，并要求三个点均在 A 且两两不同，所以每个点都可以充当共同顶点。",
+      "scope_and_credit": "冻结目标采用原刊和后续论文的等腰禁例。论文另外讨论的任意两对点距离重复属于另一项应用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "推论使用大于等于的触发阈值，所以恰好达到阈值也会触发禁例。距离重数估计所需的至少两点可由对更小子集直接估计补齐。",
+      "clause": "strict-cardinality-bound",
+      "conclusion": "逆否给出每个合格子集的大小严格低于阈值。若从带固定系数 C 的上界出发，取 c 为原节约量的一半，并选 n 使 n 的 c 次幂大于 C，也得到严格小于。",
+      "definitions": "A.card 转为实数后与 Real.rpow 表示的幂比较。底数为总点数，指数为一减 c。",
+      "dependencies": "已保存中文定位对应第 1 节应用推论第（2）项、随后段落 S1.SSx1.p7.1，以及第 3 节主定理的证明。",
+      "hypotheses": "应用推论第（2）项给出恰有 n 点的 P。其所有达到阈值的子集都有论文定义的等腰三点配置。",
+      "nonvacuity": "把节约量选在零与一之间，再把门槛提高到严格上界大于二，便同时覆盖空集、单点和两点等自动合格的子集。",
+      "quantifiers": "由共同的 c 和门槛控制每个充分大的 n，严格不等式逐一约束所选 S 的所有合格子集。",
+      "scope_and_credit": "论文在随后段落明确称第一个极值上界确认 Erdős 一九八〇年的猜想。书面解答由 Lee、Pohoata、Zhu 给出。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d3dd69bdfab8fd27576eab74f0bc1ba543f01cd4b9adc9db78a7ffe124c2ad7",
+  "repository": "lean4human/L4H-20261215-102339-B418-PlanarIsoscelesFreeSubsetsHavePowerSavingUpperBound",
+  "reviewer_operation": "site-review-2RYgt_78RZCFDaGjPxeByi0K4NHHmero7jYvbOtnZXI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 的原刊印刷第 110 页首段定义 Riddell 的量，提出 P(n,2) 的严格上界，并将一维情形归结为排除三项等差数列。对固定点数，各配置的最大合格子集大小是介于零与该点数之间的整数，该非空值域有可达到的最小值，恰为最大保证值。因此原刊的严格不等式与 Lean 的点集见证双向等价。管理详情 revision 4 的 prior-solution 中文定位与固定论文吻合。第 1 节 Applications 的定义段明确禁掉等间距共线三点。应用推论第（2）项覆盖每个充分大的点数和达到阈值的所有子集，下一段 S1.SSx1.p7.1 明确把第一个极值结论对应到 Erdős 第 110 页。第 3 节在 S3.p12.1 至 S3.p13.1 完成应用所依赖的距离重数估计。无等腰时，每个固定正距离在每个点至多对应一个邻点，故有序对计数至多为子集大小。与论文统一下界比较即得带固定乘法常数的幂上界，缩小正节约量并提高门槛即可得到严格形式。应用推论第（2）项本身也经逆否直接给出严格不等式。",
+  "source_digest": "16173de3d82b9007aeb1f16486294927bffccaeb181b36fa04735e8770b698d4",
+  "target_id": "proposition"
+}
