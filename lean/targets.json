@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-102339-B418-PlanarIsoscelesFreeSubsetsHavePowerSavingUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "72645b674cc0594350147e8203d859b92760cbea496e0bf52ba4089238ec33db",
+      "source": {
+        "revision": "4431087fdab073774a32bee489323b53b9b61d83",
+        "path": "README.md",
+        "sha256": "d3532b3e4daf4082331071cbfac5a266e8bf42a4eda03584d2a4983c5217eb3b",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "A survey of problems in combinatorial number theory, printed page 110, opening paragraph, sentence proposing the planar upper bound.",
+        "prior_credit": "Riddell introduced the extremal quantity. Erdős proposed the planar power saving on printed p. 110. Lee, Pohoata, and Zhu prove it as the first consequence of their planar construction, including equally spaced collinear triples. A fixed multiplicative constant is absorbed by reducing the power saving."
+      },
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n$ and $k$, let $P(n,k)$ be the largest integer $m$ such that every $n$-point subset of $\\mathbb{R}^{k}$ contains an isosceles-free subset of size at least $m$. Is there a real constant $c>0$ such that for every sufficiently large $n$,\n$$P(n,2)<n^{1-c} \\,?$$",
+          "title": "A power-saving upper bound for isosceles-free subsets of planar point sets",
+          "value": "This fixes the exponent question for planar point sets and makes the shared-vertex distance condition, including equally spaced collinear triples, explicit."
+        },
+        "zh": {
+          "statement": "对正整数 $n$ 和 $k$，令 $P(n,k)$ 为满足下述条件的最大整数 $m$。$\\mathbb{R}^{k}$ 中任意 $n$ 个点都含有由至少 $m$ 个点组成的无等腰三角形子集。是否存在实常数 $c>0$，使得对所有充分大的 $n$ 都有\n$$P(n,2)<n^{1-c} \\,?$$",
+          "title": "平面点集中无等腰三角形子集的幂节约上界",
+          "value": "固定平面点集中的幂节约问题，并明确等距线段共用一个端点，等间距共线三点也计入。"
+        }
+      }
+    }
+  }
 }
