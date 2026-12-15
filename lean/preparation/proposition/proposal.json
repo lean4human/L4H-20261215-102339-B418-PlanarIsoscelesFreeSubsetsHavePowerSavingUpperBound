@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n$ and $k$, let $P(n,k)$ be the largest integer $m$ such that every $n$-point subset of $\\mathbb{R}^{k}$ contains an isosceles-free subset of size at least $m$.",
+      "id": "planar-extremum",
+      "lean_fragment": "∃ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n ∧\n      ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), A ⊆ S →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $c>0$ such that for every sufficiently large $n$,",
+      "id": "eventual-positive-saving",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使用欧氏距离。若一个子集中的任意三个两两不同的点 $x,y,z$ 都满足 $\\lVert x-y\\rVert_2\\ne\\lVert x-z\\rVert_2$，就称该子集无等腰三角形。这也排除了等边三角形，以及以 $x$ 为 $y$ 和 $z$ 的中点的共线三点。",
+      "id": "shared-vertex-distances",
+      "lean_fragment": "∀ x y z : EuclideanSpace ℝ (Fin 2),\n          x ∈ A → y ∈ A → z ∈ A →\n          x ≠ y → x ≠ z → y ≠ z → dist x y ≠ dist x z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在实常数 $c>0$，使得对所有充分大的 $n$ 都有\n$$P(n,2)<n^{1-c} \\,?$$",
+      "id": "strict-cardinality-bound",
+      "lean_fragment": "(A.card : ℝ) < Real.rpow (n : ℝ) (1 - c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d30b712f6e26da2c6171bc832f925c145833c02",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the bound through an exactly sized planar point set for every sufficiently large size and a strict size bound on all its subsets that avoid equal distances from a common vertex.",
+      "credit": "Riddell introduced the extremal quantity. Paul Erdős proposed the planar bound in 1980. Sungchul Lee, Cosmin Pohoata, and Daniel G. Zhu established the bound in their 2026 paper.",
+      "motivation": "Erdős asked whether some planar point sets force the largest isosceles-free subset to be smaller than a fixed power of the total size with exponent below one.",
+      "statement": "For positive integers $n$ and $k$, let $P(n,k)$ be the largest integer $m$ such that every $n$-point subset of $\\mathbb{R}^{k}$ contains an isosceles-free subset of size at least $m$. Is there a real constant $c>0$ such that for every sufficiently large $n$,\n$$P(n,2)<n^{1-c} \\,?$$",
+      "title": "A power-saving upper bound for isosceles-free subsets of planar point sets"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用每个充分大规模的一个平面点集见证严格上界，并明确排除三个不同点中从同一顶点出发的两段等距情形。",
+      "credit": "Riddell 引入这一极值量，Paul Erdős 于一九八〇年提出平面上界。Sungchul Lee、Cosmin Pohoata 和 Daniel G. Zhu 于二〇二六年给出解答。",
+      "motivation": "Erdős 询问，能否在每个充分大的规模构造一个平面点集，使其中最大的无等腰三角形子集也严格小于总点数的某个固定幂，且指数小于一。",
+      "statement": "对正整数 $n$ 和 $k$，令 $P(n,k)$ 为满足下述条件的最大整数 $m$。$\\mathbb{R}^{k}$ 中任意 $n$ 个点都含有由至少 $m$ 个点组成的无等腰三角形子集。是否存在实常数 $c>0$，使得对所有充分大的 $n$ 都有\n$$P(n,2)<n^{1-c} \\,?$$",
+      "title": "平面点集中无等腰三角形子集的幂节约上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-102339-B418-PlanarIsoscelesFreeSubsetsHavePowerSavingUpperBound",
+  "review_scope": {
+    "boundary_cases": "门槛可升至至少二。少于三点的子集自动满足三点条件。等边三点与等间距共线三点都在禁例内，达到幂界阈值的子集也在推论第（2）项涵盖之内。",
+    "correspondence": {
+      "conclusion": "点集内每个符合三点不等距条件的子集，其点数转为实数后严格小于总点数的一减节约量次幂。",
+      "correspondence": "在管理详情的 revision 4 中，中英文题名、题面及假设与冻结稿逐字对应。Lean 以有限点集的直接见证表达原题的极值不等式。两向等价使用最大无等腰子集与达到最小值的点集。",
+      "definitions": "两个题面定义最大保证值。它等于对所有 n 点集各取其最大无等腰子集大小后再取最小值。两份假设都使用欧氏距离与三个两两不同的点。",
+      "hypotheses": "固定一个正实数节约量和一个自然数门槛。每个达门槛的自然数规模允许另选一个恰有该点数的平面点集。",
+      "reviewer": "site-review-2RYgt_78RZCFDaGjPxeByi0K4NHHmero7jYvbOtnZXI",
+      "scope": "原题登记针对二维严格上界。后续解答为 Lee、Pohoata、Zhu 的 arXiv:2607.05374v1。已保存的中文定位指向第 1 节应用推论第（2）项及随后段落，其链接锚点是 S1.SSx1.p7.1。第 3 节证明该应用所用的主定理。",
+      "source_statement": "Erdős 一九八〇年综述印刷第 110 页首段先给出 Riddell 的保证量，再以 Perhaps 提出平面严格幂节约上界。同段的一维三项等差数列说明了退化情形。"
+    },
+    "dependencies": "按原刊图像、固定论文 HTML、管理回读及冻结文本复核。Lean 文件的 SHA-256 与坐标一致。双语公式按解码文本核对，本次范围限于静态内容与文献审阅。",
+    "domains": "实欧氏平面由 EuclideanSpace ℝ (Fin 2) 表示，规模和子集基数为自然数，节约量与最终比较在实数中。",
+    "nonvacuity": "每个自然数规模都有平面点集，例如从横轴取该数量的不同点。每个有限点集都有空子集，最大允许大小有定义且在零与总点数之间。",
+    "preparer": "site-publication-3d30b712f6e26da2c6171bc832f925c145833c02",
+    "reviewer": "site-review-2RYgt_78RZCFDaGjPxeByi0K4NHHmero7jYvbOtnZXI",
+    "source_sha256": "16173de3d82b9007aeb1f16486294927bffccaeb181b36fa04735e8770b698d4",
+    "target_digest": "72645b674cc0594350147e8203d859b92760cbea496e0bf52ba4089238ec33db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "A survey of problems in combinatorial number theory, printed page 110, opening paragraph, sentence proposing the planar upper bound.",
+    "path": "README.md",
+    "prior_credit": "Riddell introduced the extremal quantity. Erdős proposed the planar power saving on printed p. 110. Lee, Pohoata, and Zhu prove it as the first consequence of their planar construction, including equally spaced collinear triples. A fixed multiplicative constant is absorbed by reducing the power saving.",
+    "revision": "3d30b712f6e26da2c6171bc832f925c145833c02",
+    "sha256": "16173de3d82b9007aeb1f16486294927bffccaeb181b36fa04735e8770b698d4"
+  },
+  "source_digest": "16173de3d82b9007aeb1f16486294927bffccaeb181b36fa04735e8770b698d4",
+  "sources": {
+    "README.md": {
+      "sha256": "16173de3d82b9007aeb1f16486294927bffccaeb181b36fa04735e8770b698d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ c : ℝ, 0 < c ∧\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n ∧\n      ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), A ⊆ S →\n        (∀ x y z : EuclideanSpace ℝ (Fin 2),\n          x ∈ A → y ∈ A → z ∈ A →\n          x ≠ y → x ≠ z → y ≠ z → dist x y ≠ dist x z) →\n        (A.card : ℝ) < Real.rpow (n : ℝ) (1 - c)\n)\n",
+    "state": "preparing",
+    "target_digest": "72645b674cc0594350147e8203d859b92760cbea496e0bf52ba4089238ec33db"
+  },
+  "target_id": "proposition"
+}
